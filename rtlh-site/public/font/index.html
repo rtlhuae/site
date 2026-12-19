@@ -68,6 +68,7 @@ main{padding:18px clamp(12px,3vw,32px) 60px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 @media(min-width:1000px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.card[hidden]{display:none}
 .hd{display:flex;align-items:center;gap:8px;padding:6px 8px 0 12px;font-size:14px}
 .hd b{font-weight:600}
 .hd small{color:var(--soft);font-size:12px}
