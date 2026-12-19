@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arabic font studio | RTLH</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f7f7f8,#1d1e21);--ink:light-dark(#111214,#ececee);--soft:light-dark(#5b5f66,#a3a7ae);--line:light-dark(#d3d5d9,#2e3034);--acc:#ff4f00;--accInk:#111214}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+@media(max-width:700px){header{position:static!important}}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px clamp(12px,3vw,32px) 12px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+h1{font-size:15px;font-weight:600;margin:0;letter-spacing:.01em}
+h1 b{color:var(--acc)}
+.top span{color:var(--soft);font-size:13px}
+#text{width:100%;min-height:76px;max-height:200px;resize:vertical;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;font:500 30px/1.5 'Noto Naskh Arabic',serif;direction:rtl}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px}
+.ctrl label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.ctrl output{color:var(--ink);font-variant-numeric:tabular-nums;min-width:3.2ch}
+input[type=range]{accent-color:var(--acc);width:120px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:6px 11px;min-height:34px;font-size:13px}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--card)}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+#q{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;min-height:34px;width:170px;font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;min-height:34px;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:600}
+.chips i{font-style:normal;font-family:'Noto Naskh Arabic',serif;opacity:.75;margin-inline-start:4px}
+</style>
+<header>
+<div class="top"><h1>Arabic font studio <b>·</b> RTLH</h1><span id="count"></span></div>
+<textarea id="text" dir="rtl" spellcheck="false" aria-label="Arabic text">رتله</textarea>
+<div class="ctrl">
+<label>Size <input id="size" type="range" min="24" max="200" value="72"><output id="sizeO">72</output></label>
+<label>Weight <input id="weight" type="range" min="100" max="900" step="100" value="400"><output id="weightO">400</output></label>
+<label>Line <input id="lh" type="range" min="0.8" max="2.6" step="0.05" value="1.5"><output id="lhO">1.5</output></label>
+<span class="seg" id="align" role="group" aria-label="Alignment"><button data-v="right">Right</button><button data-v="center">Centre</button><button data-v="left">Left</button></span>
+<label>Colour <input id="color" type="color" value="#111214"></label>
+<span id="swatches" style="display:flex;gap:6px"></span>
+<span class="seg" id="bgmode" role="group" aria-label="Preview background"><button data-v="plain">Plain</button><button data-v="dark">Dark</button><button data-v="grid">Transparent</button></span>
+<label>PNG <span class="seg" id="scale" role="group" aria-label="PNG resolution"><button data-v="1">1×</button><button data-v="2">2×</button><button data-v="4">4×</button><button data-v="8">8×</button></span></label>
+<input id="q" type="search" placeholder="Find a font" aria-label="Find a font">
+<button id="kbBtn" class="kbt" aria-pressed="true">⌨ Keyboard</button>
+<label class="map"><input id="map" type="checkbox"> Laptop keys type Arabic</label>
+</div>
+<div class="chips" id="cats"></div>
+</header>
+
+<style>
+main{padding:18px clamp(12px,3vw,32px) 60px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+@media(min-width:1000px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.hd{display:flex;align-items:center;gap:8px;padding:6px 8px 0 12px;font-size:14px}
+.hd b{font-weight:600}
+.hd small{color:var(--soft);font-size:12px}
+.hd .star{margin-inline-start:auto;border:0;background:none;font-size:18px;width:36px;height:36px;border-radius:8px;color:var(--soft)}
+.hd .star[aria-pressed=true]{color:var(--acc)}
+.pv{margin:4px 10px 8px;border-radius:8px;height:150px;display:grid;place-items:center;padding:12px;overflow:hidden}
+.pv svg{max-width:100%;max-height:100%;width:auto;height:auto}
+.pv em{color:var(--soft);font-style:normal;font-size:13px}
+.bg-dark .pv{background:#18191b}
+.bg-grid .pv{background:repeating-conic-gradient(light-dark(#e6e7ea,#2a2c30) 0 25%,transparent 0 50%) 0 0/18px 18px}
+.ac{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:0 10px 10px}
+.ac button{border:1px solid var(--line);background:var(--bg);border-radius:7px;min-height:38px;font-size:12.5px;font-weight:500;padding:0 4px}
+.ac button.dl{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ac button:hover{border-color:var(--acc)}
+#empty{color:var(--soft);padding:40px 0;text-align:center}
+.kbt{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:34px;padding:0 12px;font-size:13px}
+.kbt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.map input{accent-color:var(--acc);width:18px;height:18px}
+#kb{position:fixed;left:0;right:0;bottom:0;z-index:8;background:light-dark(#d5d7db,#232428);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#kb[hidden]{display:none}
+.kw{max-width:980px;margin:0 auto;display:grid;gap:5px}
+.kr{display:flex;gap:5px;direction:rtl}
+.k{flex:1 1 0;min-width:0;height:44px;border:0;border-radius:7px;background:light-dark(#fbfbfc,#3a3c41);color:var(--ink);font:500 21px/1 'Noto Naskh Arabic',serif;box-shadow:0 1px 0 light-dark(#a9acb2,#111)}
+.k:active{background:var(--acc);color:var(--accInk)}
+.k.f{font:600 13px/1 Geist,system-ui,sans-serif;background:light-dark(#b9bcc2,#2c2e32)}
+.k.on{background:var(--acc);color:var(--accInk)}
+.k.w2{flex-grow:1.6}.k.sp{flex-grow:5}
+.tash .k{height:36px;font-size:22px;background:light-dark(#ecedf0,#2f3135)}
+body.kbo main{padding-bottom:300px}
+@media(max-width:600px){.k{height:40px;font-size:18px}.kw{gap:4px}.kr{gap:3px}}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;transition:.2s;pointer-events:none;max-width:min(92vw,520px);text-align:center;z-index:9}
+#toast.on{opacity:1;transform:translateX(-50%)}
+footer{color:var(--soft);font-size:12px;padding:0 clamp(12px,3vw,32px) 30px}
+</style>
+<main>
+<div id="grid"></div>
+<p id="empty" hidden>No fonts match.</p>
+</main>
+<footer><span id="cache"></span> All fonts are open-licence (SIL OFL) Google Fonts (<a href="licenses/" style="color:inherit">licences</a>), so engraving and commercial use are fine. SVG exports are real vector outlines, no font needed to open them.</footer>
+<div id="toast" role="status"></div>
+<div id="kb" aria-label="Arabic keyboard"><div class="kw" id="kw"></div></div>
+
+<script src="lib/hb.js"></script>
+<script src="lib/hbjs.js"></script>
+<script>
+{
+const FONTS=[{"name":"Amiri","cat":"naskh","w":[[400,"Amiri-Regular.ttf"],[700,"Amiri-Bold.ttf"]]},{"name":"Noto Naskh Arabic","cat":"naskh","vf":"NotoNaskhArabic-VF.ttf","min":400.0,"max":700.0},{"name":"Scheherazade New","cat":"naskh","w":[[400,"ScheherazadeNew-Regular.ttf"],[500,"ScheherazadeNew-Medium.ttf"],[600,"ScheherazadeNew-SemiBold.ttf"],[700,"ScheherazadeNew-Bold.ttf"]]},{"name":"Lateef","cat":"naskh","w":[[200,"Lateef-ExtraLight.ttf"],[300,"Lateef-Light.ttf"],[400,"Lateef-Regular.ttf"],[500,"Lateef-Medium.ttf"],[600,"Lateef-SemiBold.ttf"],[700,"Lateef-Bold.ttf"],[800,"Lateef-ExtraBold.ttf"]]},{"name":"Markazi Text","cat":"naskh","vf":"MarkaziText-VF.ttf","min":400.0,"max":700.0},{"name":"Harmattan","cat":"naskh","w":[[400,"Harmattan-Regular.ttf"],[500,"Harmattan-Medium.ttf"],[600,"Harmattan-SemiBold.ttf"],[700,"Harmattan-Bold.ttf"]]},{"name":"Mirza","cat":"naskh","w":[[400,"Mirza-Regular.ttf"],[500,"Mirza-Medium.ttf"],[600,"Mirza-SemiBold.ttf"],[700,"Mirza-Bold.ttf"]]},{"name":"Reem Kufi","cat":"kufi","vf":"ReemKufi-VF.ttf","min":400.0,"max":700.0},{"name":"Noto Kufi Arabic","cat":"kufi","vf":"NotoKufiArabic-VF.ttf","min":100.0,"max":900.0},{"name":"Kufam","cat":"kufi","vf":"Kufam-VF.ttf","min":400.0,"max":900.0},{"name":"Qahiri","cat":"kufi","w":[[400,"Qahiri-Regular.ttf"]]},{"name":"Aref Ruqaa","cat":"ruqaa","w":[[400,"ArefRuqaa-Regular.ttf"],[700,"ArefRuqaa-Bold.ttf"]]},{"name":"Noto Nastaliq Urdu","cat":"nastaliq","vf":"NotoNastaliqUrdu-VF.ttf","min":400.0,"max":700.0},{"name":"Gulzar","cat":"nastaliq","w":[[400,"Gulzar-Regular.ttf"]]},{"name":"Alkalami","cat":"hand","w":[[400,"Alkalami-Regular.ttf"]]},{"name":"Vibes","cat":"hand","w":[[400,"Vibes-Regular.ttf"]]},{"name":"Marhey","cat":"hand","vf":"Marhey-VF.ttf","min":300.0,"max":700.0},{"name":"Playpen Sans Arabic","cat":"hand","vf":"PlaypenSansArabic-VF.ttf","min":100.0,"max":800.0},{"name":"Blaka","cat":"display","w":[[400,"Blaka-Regular.ttf"]]},{"name":"Rakkas","cat":"display","w":[[400,"Rakkas-Regular.ttf"]]},{"name":"Lalezar","cat":"display","w":[[400,"Lalezar-Regular.ttf"]]},{"name":"Jomhuria","cat":"display","w":[[400,"Jomhuria-Regular.ttf"]]},{"name":"Katibeh","cat":"display","w":[[400,"Katibeh-Regular.ttf"]]},{"name":"Badeen Display","cat":"display","w":[[400,"BadeenDisplay-Regular.ttf"]]},{"name":"Handjet","cat":"display","vf":"Handjet-VF.ttf","min":100.0,"max":900.0},{"name":"Lemonada","cat":"display","vf":"Lemonada-VF.ttf","min":300.0,"max":700.0},{"name":"Cairo","cat":"modern","vf":"Cairo-VF.ttf","min":200.0,"max":1000.0},{"name":"Tajawal","cat":"modern","w":[[200,"Tajawal-ExtraLight.ttf"],[300,"Tajawal-Light.ttf"],[400,"Tajawal-Regular.ttf"],[500,"Tajawal-Medium.ttf"],[700,"Tajawal-Bold.ttf"],[800,"Tajawal-ExtraBold.ttf"],[900,"Tajawal-Black.ttf"]]},{"name":"Almarai","cat":"modern","w":[[300,"Almarai-Light.ttf"],[400,"Almarai-Regular.ttf"],[700,"Almarai-Bold.ttf"],[800,"Almarai-ExtraBold.ttf"]]},{"name":"IBM Plex Sans Arabic","cat":"modern","w":[[100,"IBMPlexSansArabic-Thin.ttf"],[200,"IBMPlexSansArabic-ExtraLight.ttf"],[300,"IBMPlexSansArabic-Light.ttf"],[400,"IBMPlexSansArabic-Regular.ttf"],[500,"IBMPlexSansArabic-Medium.ttf"],[600,"IBMPlexSansArabic-SemiBold.ttf"],[700,"IBMPlexSansArabic-Bold.ttf"]]},{"name":"Readex Pro","cat":"modern","vf":"ReadexPro-VF.ttf","min":160.0,"max":700.0},{"name":"El Messiri","cat":"modern","vf":"ElMessiri-VF.ttf","min":400.0,"max":700.0},{"name":"Changa","cat":"modern","vf":"Changa-VF.ttf","min":200.0,"max":800.0},{"name":"Mada","cat":"modern","vf":"Mada-VF.ttf","min":200.0,"max":900.0},{"name":"Baloo Bhaijaan 2","cat":"modern","vf":"BalooBhaijaan2-VF.ttf","min":400.0,"max":800.0},{"name":"Rubik","cat":"modern","vf":"Rubik-VF.ttf","min":300.0,"max":900.0},{"name":"Noto Sans Arabic","cat":"modern","vf":"NotoSansArabic-VF.ttf","min":100.0,"max":900.0},{"name":"Alexandria","cat":"modern","vf":"Alexandria-VF.ttf","min":100.0,"max":900.0},{"name":"Zain","cat":"modern","w":[[200,"Zain-ExtraLight.ttf"],[300,"Zain-Light.ttf"],[400,"Zain-Regular.ttf"],[700,"Zain-Bold.ttf"],[800,"Zain-ExtraBold.ttf"],[900,"Zain-Black.ttf"]]},{"name":"Vazirmatn","cat":"modern","vf":"Vazirmatn-VF.ttf","min":100.0,"max":900.0},{"name":"Beiruti","cat":"modern","vf":"Beiruti-VF.ttf","min":200.0,"max":900.0}];
+const CATS=[["all","All",""],["fav","Favourites",""],["naskh","Naskh","نسخ"],["kufi","Kufi","كوفي"],["ruqaa","Ruqaa","رقعة"],["nastaliq","Nastaliq","نستعليق"],["hand","Handwriting","يدوي"],["display","Display","زخرفي"],["modern","Modern","حديث"]];
+const CATNAME=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+const WN={100:"Thin",200:"ExtraLight",300:"Light",400:"Regular",500:"Medium",600:"SemiBold",700:"Bold",800:"ExtraBold",900:"Black"};
+const SW=["#111214","#ffffff","#8f6155","#c9a227","#1f5f99","#b3261e"];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({size:72,weight:400,lh:1.5,align:"center",color:"#111214",bg:"plain",scale:4,cat:"all",q:""},store.get("hf-state",{}));
+const favs=new Set(store.get("hf-favs",[]));
+const saveState=()=>store.set("hf-state",{size:S.size,weight:S.weight,lh:S.lh,align:S.align,color:S.color,bg:S.bg,scale:S.scale,cat:S.cat});
+
+let hb=null,dl=null;
+/* ---------- offline cache (IndexedDB) ---------- */
+const CV="v1:";
+const dbp=new Promise(res=>{try{const r=indexedDB.open("hf-cache",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+async function idb(mode,fn){const db=await dbp;if(!db)return null;return new Promise(res=>{try{const tx=db.transaction("f",mode),q=fn(tx.objectStore("f"));q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})}
+const inflight={};
+function cached(url){
+  return inflight[url]||(inflight[url]=(async()=>{
+    const hit=await idb("readonly",s=>s.get(CV+url));if(hit)return hit;
+    const r=await fetch(url);if(!r.ok)throw new Error(r.status);const b=await r.arrayBuffer();
+    await idb("readwrite",s=>s.put(b.slice(0),CV+url));return b;
+  })().catch(e=>{delete inflight[url];throw e}));
+}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const hbReady=cached("lib/hb.wasm").then(w=>createHarfBuzz({wasmBinary:new Uint8Array(w)})).catch(()=>createHarfBuzz()).then(m=>{hb=hbjs(m)});
+if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=d}).catch(()=>{});
+
+/* ---------- fonts ---------- */
+const files={};
+function loadFile(file){
+  if(!files[file])files[file]=Promise.all([hbReady,cached("fonts/"+file)]).then(([,buf])=>{
+    const blob=hb.createBlob(buf),face=hb.createFace(blob,0),font=hb.createFont(face);
+    return {font,upem:face.upem,paths:new Map(),vw:null};
+  });
+  return files[file];
+}
+function pick(f,w){
+  if(f.vf){const v=Math.max(f.min,Math.min(f.max,w));return {file:f.vf,wght:v,label:(WN[Math.round(v/100)*100]||"")+" "+v}}
+  let best=f.w[0];for(const x of f.w)if(Math.abs(x[0]-w)<Math.abs(best[0]-w))best=x;
+  return {file:best[1],wght:null,label:WN[best[0]]+" "+best[0]};
+}
+const NUM=/(-?\d*\.?\d+(?:e[-+]?\d+)?),(-?\d*\.?\d+(?:e[-+]?\d+)?)/g;
+const r2=n=>Math.round(n*100)/100;
+function layout(F,wght,text){
+  if(wght!=null&&F.vw!==wght){F.font.setVariations({wght});F.vw=wght;F.paths.clear()}
+  const sc=S.size/F.upem,lines=text.split("\n"),out=[];let maxW=0;
+  for(const ln of lines){
+    const b=hb.createBuffer();b.addText(ln||" ");b.guessSegmentProperties();hb.shape(F.font,b);const g=b.json();b.destroy();
+    let w=0;for(const x of g)w+=x.ax;w*=sc;maxW=Math.max(maxW,w);out.push({g,w});
+  }
+  let d="",x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  out.forEach((L,i)=>{
+    const sx=S.align==="left"?0:S.align==="right"?maxW-L.w:(maxW-L.w)/2,by=i*S.size*S.lh;let pen=0;
+    for(const x of L.g){
+      let p=F.paths.get(x.g);if(p===undefined){p=F.font.glyphToPath(x.g);F.paths.set(x.g,p)}
+      if(p){
+        const ox=sx+(pen+x.dx)*sc,oy=by-x.dy*sc;
+        d+=p.replace(NUM,(m,a,b)=>{const X=r2(ox+a*sc),Y=r2(oy-b*sc);if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;return X+","+Y});
+      }
+      pen+=x.ax;
+    }
+  });
+  if(!d)return null;
+  const pad=r2(S.size*0.08),vx=r2(x0-pad),vy=r2(y0-pad),vw=r2(x1-x0+2*pad),vh=r2(y1-y0+2*pad);
+  return {d,vx,vy,vw,vh};
+}
+const svgOf=(G,c)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${G.vx} ${G.vy} ${G.vw} ${G.vh}" width="${G.vw}" height="${G.vh}"><path fill="${c}" d="${G.d}"/></svg>`;
+function pngOf(G,c,k){
+  return new Promise((res,rej)=>{
+    const cv=document.createElement("canvas");cv.width=Math.ceil(G.vw*k);cv.height=Math.ceil(G.vh*k);
+    const x=cv.getContext("2d");x.scale(k,k);x.translate(-G.vx,-G.vy);x.fillStyle=c;x.fill(new Path2D(G.d));
+    cv.toBlob(b=>b?res(b):rej(new Error("png")),"image/png");
+  });
+}
+
+/* ---------- cards ---------- */
+const grid=$("grid"),cards=new Map(),visible=new Set();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+FONTS.forEach((f,i)=>{
+  const el=document.createElement("article");el.className="card";el.dataset.i=i;
+  el.innerHTML=`<div class="hd"><b>${esc(f.name)}</b><small>${CATNAME[f.cat]} · <span class="wt"></span></small><button class="star" aria-label="Favourite ${esc(f.name)}" aria-pressed="${favs.has(f.name)}">★</button></div><div class="pv"><em>Loading…</em></div><div class="ac"><button data-a="csvg">Copy SVG</button><button data-a="cpng">Copy PNG</button><button class="dl" data-a="dsvg">SVG ↓</button><button class="dl" data-a="dpng">PNG ↓</button></div>`;
+  grid.append(el);cards.set(el,{f,G:null,dirty:true});
+});
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){visible.add(e.target);draw(e.target)}else visible.delete(e.target)}},{rootMargin:"300px"});
+cards.forEach((c,el)=>io.observe(el));
+
+async function draw(el){
+  const c=cards.get(el);if(!c.dirty)return;
+  const my=++c.tok||(c.tok=1),pk=pick(c.f,S.weight);
+  el.querySelector(".wt").textContent=pk.label;
+  try{
+    const F=await loadFile(pk.file);if(c.tok!==my)return;
+    const t=$("text").value;const G=t.trim()?layout(F,pk.wght,t):null;
+    c.G=G;c.pk=pk;c.dirty=false;
+    el.querySelector(".pv").innerHTML=G?svgOf(G,S.color):"<em>Type some text</em>";
+  }catch(e){el.querySelector(".pv").innerHTML="<em>Couldn’t load this font</em>"}
+}
+function redraw(){cards.forEach(c=>c.dirty=true);visible.forEach(draw)}
+let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(redraw,70)};
+
+function filter(){
+  const q=S.q.trim().toLowerCase();let n=0;
+  cards.forEach((c,el)=>{const ok=(S.cat==="all"||(S.cat==="fav"?favs.has(c.f.name):c.f.cat===S.cat))&&(!q||c.f.name.toLowerCase().includes(q));el.hidden=!ok;if(ok)n++});
+  $("empty").hidden=n>0;$("empty").textContent=S.cat==="fav"&&!q?"No favourites yet — tap ★ on a font to keep it here.":"No fonts match.";
+  $("count").textContent=n+" of "+FONTS.length+" fonts";
+}
+
+/* ---------- actions ---------- */
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+const fname=(f,ext)=>{const t=$("text").value.trim().split("\n")[0].replace(/[\\/:*?"<>|]/g,"").slice(0,24)||"text";return `${f.name} - ${t}.${ext}`};
+async function save(name,data){
+  if(!dl){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Saved "+name);return}
+  try{await dl.save({filename:name,data});toast("Saved "+name)}
+  catch(e){const c=e&&e.code;toast(c==="declined"?"Download cancelled.":c==="rate_limited"?"One moment — a download is already waiting.":"Couldn’t save — try Copy instead.")}
+}
+grid.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const el=b.closest(".card"),c=cards.get(el);
+  if(b.classList.contains("star")){favs.has(c.f.name)?favs.delete(c.f.name):favs.add(c.f.name);b.setAttribute("aria-pressed",favs.has(c.f.name));store.set("hf-favs",[...favs]);if(S.cat==="fav")filter();return}
+  if(c.dirty)await draw(el);
+  if(!c.G){toast("Type some text first.");return}
+  const a=b.dataset.a,svg=svgOf(c.G,S.color);
+  if(a==="csvg"){try{await navigator.clipboard.writeText(svg);toast("SVG copied — paste into Illustrator, Figma or Canva.")}catch(_){toast("Copy was blocked by the browser.")}}
+  if(a==="cpng"){try{await navigator.clipboard.write([new ClipboardItem({"image/png":pngOf(c.G,S.color,S.scale)})]);toast(`PNG copied (${S.scale}×, transparent).`)}catch(_){toast("This browser won’t copy images here — use PNG ↓ instead.")}}
+  if(a==="dsvg")save(fname(c.f,"svg"),new Blob([svg],{type:"image/svg+xml"}));
+  if(a==="dpng"){try{save(fname(c.f,"png"),await pngOf(c.G,S.color,S.scale))}catch(_){toast("Couldn’t make the PNG.")}}
+});
+
+/* ---------- controls ---------- */
+function seg(id,key,num){const g=$(id);const set=()=>g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v)===String(S[key])));
+  g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[key]=num?+b.dataset.v:b.dataset.v;set();saveState();onSeg(key)});set()}
+function onSeg(k){if(k==="align")later();if(k==="bg")document.body.className="bg-"+S.bg;if(k==="cat")filter()}
+seg("align","align");seg("bgmode","bg");seg("scale","scale",true);document.body.className="bg-"+S.bg;
+[["size","sizeO"],["weight","weightO"],["lh","lhO"]].forEach(([k,o])=>{const i=$(k);i.value=S[k];$(o).textContent=S[k];
+  i.addEventListener("input",()=>{S[k]=+i.value;$(o).textContent=i.value;saveState();later()})});
+$("color").value=S.color;
+const setColor=c=>{S.color=c;$("color").value=c;saveState();cards.forEach((x,el)=>{const p=el.querySelector(".pv path");if(p)p.setAttribute("fill",c)})};
+$("color").addEventListener("input",e=>setColor(e.target.value));
+$("swatches").innerHTML=SW.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-label="Colour ${c}"></button>`).join("");
+$("swatches").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setColor(b.dataset.c)});
+$("cats").innerHTML=CATS.map(c=>`<button data-v="${c[0]}">${c[1]}${c[2]?`<i>${c[2]}</i>`:""}</button>`).join("");
+seg("cats","cat");
+$("q").addEventListener("input",e=>{S.q=e.target.value;filter()});
+$("text").value=store.get("hf-text","رتله");
+$("text").addEventListener("input",e=>{store.set("hf-text",e.target.value);later()});
+filter();
+
+/* ---------- save every font for next time ---------- */
+const ALL=["lib/hb.wasm",...FONTS.flatMap(f=>f.vf?["fonts/"+f.vf]:f.w.map(x=>"fonts/"+x[1]))];
+(async()=>{
+  await new Promise(r=>setTimeout(r,2500));let n=0,bad=0;
+  for(const u of ALL){try{await cached(u)}catch(e){bad++}n++;if(n%4===0||n===ALL.length)$("cache").textContent=bad?`Saved ${n-bad} of ${ALL.length} files for offline use.`:n<ALL.length?`Saving fonts for next time… ${n}/${ALL.length}`:"All fonts saved on this device — they won’t download again."}
+})();
+
+/* ---------- Arabic keyboard ---------- */
+const ta=$("text");
+const ROWS=[
+ [["Backquote","ذ","ّ"],["Digit1","١","!"],["Digit2","٢","@"],["Digit3","٣","#"],["Digit4","٤","$"],["Digit5","٥","%"],["Digit6","٦","^"],["Digit7","٧","&"],["Digit8","٨","*"],["Digit9","٩",")"],["Digit0","٠","("],["Minus","-","_"],["Equal","=","+"]],
+ [["KeyQ","ض","َ"],["KeyW","ص","ً"],["KeyE","ث","ُ"],["KeyR","ق","ٌ"],["KeyT","ف","لإ"],["KeyY","غ","إ"],["KeyU","ع","‘"],["KeyI","ه","÷"],["KeyO","خ","×"],["KeyP","ح","؛"],["BracketLeft","ج","<"],["BracketRight","د",">"]],
+ [["KeyA","ش","ِ"],["KeyS","س","ٍ"],["KeyD","ي","]"],["KeyF","ب","["],["KeyG","ل","لأ"],["KeyH","ا","أ"],["KeyJ","ت","ـ"],["KeyK","ن","،"],["KeyL","م","/"],["Semicolon","ك",":"],["Quote","ط","\""]],
+ [["KeyZ","ئ","~"],["KeyX","ء","ْ"],["KeyC","ؤ","}"],["KeyV","ر","{"],["KeyB","لا","لآ"],["KeyN","ى","آ"],["KeyM","ة","’"],["Comma","و",","],["Period","ز","."],["Slash","ظ","؟"]]
+];
+const TASH=[["َ","Fatha"],["ً","Fathatan"],["ُ","Damma"],["ٌ","Dammatan"],["ِ","Kasra"],["ٍ","Kasratan"],["ّ","Shadda"],["ْ","Sukun"],["ٰ","Dagger alif"],["ـ","Kashida"],["ﷲ","Allah"],["ﷺ","Salawat"]];
+const MAP={};ROWS.flat().forEach(([c,a,b])=>MAP[c]=[a,b]);
+let shift=false,caps=false;
+const show=t=>/^[\u064B-\u0652\u0670]$/.test(t)?"ـ"+t:t;
+function kbRender(){
+  const up=shift!==caps,keys=r=>r.map(([c,a,b])=>{const t=up?b:a;return `<button class="k" data-t="${esc(t)}" aria-label="${esc(t)}">${esc(show(t))}</button>`}).join("");
+  $("kw").innerHTML=
+   `<div class="kr tash">${TASH.map(([t,n])=>`<button class="k" data-t="${t}" title="${n}" aria-label="${n}">${show(t)}</button>`).join("")}</div>`+
+   `<div class="kr">${keys(ROWS[0])}<button class="k f w2" data-a="bs" aria-label="Backspace">⌫</button></div>`+
+   `<div class="kr">${keys(ROWS[1])}<button class="k f" data-a="clr">Clear</button></div>`+
+   `<div class="kr">${keys(ROWS[2])}<button class="k f w2" data-a="nl">Enter ↵</button></div>`+
+   `<div class="kr"><button class="k f w2${shift?" on":""}" data-a="sh">Shift</button>${keys(ROWS[3])}<button class="k f w2${caps?" on":""}" data-a="caps">Lock</button></div>`+
+   `<div class="kr"><button class="k f" data-a="hide">Hide</button><button class="k f" data-a="right" aria-label="Move right">→</button><button class="k sp f" data-a="sp">مسافة · Space</button><button class="k f" data-a="left" aria-label="Move left">←</button><button class="k f" data-a="copy">Copy text</button></div>`;
+}
+function ins(t){
+  const a=ta.selectionStart??ta.value.length,b=ta.selectionEnd??a;
+  ta.setRangeText(t,a,b,"end");ta.dispatchEvent(new Event("input",{bubbles:true}));
+}
+function back(){
+  let a=ta.selectionStart,b=ta.selectionEnd;
+  if(a===b){if(a===0)return;const ch=ta.value.slice(0,a);a=a-([...ch].pop()||"").length}
+  ta.setRangeText("",a,b,"end");ta.dispatchEvent(new Event("input",{bubbles:true}));
+}
+let rep;
+$("kw").addEventListener("pointerdown",e=>{
+  const k=e.target.closest(".k");if(!k)return;e.preventDefault();
+  const fine=matchMedia("(pointer:fine)").matches;if(fine)ta.focus();
+  if(k.dataset.t){ins(k.dataset.t);if(shift){shift=false;kbRender()}return}
+  const a=k.dataset.a;
+  if(a==="bs"){back();clearInterval(rep);const t0=setTimeout(()=>{rep=setInterval(back,60)},400);const stop=()=>{clearTimeout(t0);clearInterval(rep);removeEventListener("pointerup",stop);removeEventListener("pointercancel",stop)};addEventListener("pointerup",stop);addEventListener("pointercancel",stop)}
+  if(a==="sp")ins(" ");if(a==="nl")ins("\n");
+  if(a==="clr"){ta.value="";ta.dispatchEvent(new Event("input",{bubbles:true}))}
+  if(a==="sh"){shift=!shift;kbRender()}if(a==="caps"){caps=!caps;shift=false;kbRender()}
+  if(a==="left"||a==="right"){const d=a==="left"?1:-1,p=Math.max(0,Math.min(ta.value.length,ta.selectionStart+d));ta.setSelectionRange(p,p)}
+  if(a==="hide")setKb(false);
+  if(a==="copy")navigator.clipboard.writeText(ta.value).then(()=>toast("Text copied."),()=>toast("Copy was blocked by the browser."));
+});
+function setKb(on){$("kb").hidden=!on;$("kbBtn").setAttribute("aria-pressed",on);document.body.classList.toggle("kbo",on);store.set("hf-kb",on)}
+$("kbBtn").addEventListener("click",()=>setKb($("kb").hidden));
+setKb(store.get("hf-kb",true));kbRender();
+/* laptop keys -> Arabic */
+$("map").checked=store.get("hf-map",true);
+$("map").addEventListener("change",e=>store.set("hf-map",e.target.checked));
+ta.addEventListener("keydown",e=>{
+  if(!$("map").checked||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  const m=MAP[e.code];if(!m)return;
+  if(/^Digit/.test(e.code)&&!e.shiftKey)return;
+  e.preventDefault();ins(e.shiftKey?m[1]:m[0]);
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
