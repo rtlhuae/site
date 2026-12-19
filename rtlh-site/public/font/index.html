@@ -59,7 +59,7 @@ input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-rad
 <input id="q" type="search" placeholder="Find a font" aria-label="Find a font">
 <button id="kbBtn" class="kbt" aria-pressed="true">⌨ Keyboard</button>
 <button id="addBtn" class="kbt" title="Add a .ttf, .otf or .ttc font from your computer">+ Add font</button><input id="addFile" type="file" accept=".ttf,.otf,.ttc,font/ttf,font/otf,font/collection" multiple hidden>
-<label class="map"><input id="map" type="checkbox"> Laptop keys type Arabic</label>
+<label class="map"><input id="map" type="checkbox"> Laptop keys type Arabic (Mac layout)</label>
 </div>
 <div class="chips" id="cats"></div>
 </header>
@@ -303,18 +303,18 @@ const ALL=["lib/hb.wasm",...FONTS.flatMap(f=>f.vf?["fonts/"+f.vf]:f.w.map(x=>"fo
 
 /* ---------- Arabic keyboard ---------- */
 const ta=$("text");
-const ROWS=[
- [["Backquote","ذ","ّ"],["Digit1","١","!"],["Digit2","٢","@"],["Digit3","٣","#"],["Digit4","٤","$"],["Digit5","٥","%"],["Digit6","٦","^"],["Digit7","٧","&"],["Digit8","٨","*"],["Digit9","٩",")"],["Digit0","٠","("],["Minus","-","_"],["Equal","=","+"]],
- [["KeyQ","ض","َ"],["KeyW","ص","ً"],["KeyE","ث","ُ"],["KeyR","ق","ٌ"],["KeyT","ف","لإ"],["KeyY","غ","إ"],["KeyU","ع","‘"],["KeyI","ه","÷"],["KeyO","خ","×"],["KeyP","ح","؛"],["BracketLeft","ج","<"],["BracketRight","د",">"]],
- [["KeyA","ش","ِ"],["KeyS","س","ٍ"],["KeyD","ي","]"],["KeyF","ب","["],["KeyG","ل","لأ"],["KeyH","ا","أ"],["KeyJ","ت","ـ"],["KeyK","ن","،"],["KeyL","م","/"],["Semicolon","ك",":"],["Quote","ط","\""]],
- [["KeyZ","ئ","~"],["KeyX","ء","ْ"],["KeyC","ؤ","}"],["KeyV","ر","{"],["KeyB","لا","لآ"],["KeyN","ى","آ"],["KeyM","ة","’"],["Comma","و",","],["Period","ز","."],["Slash","ظ","؟"]]
+const ROWS=[ /* Apple macOS "Arabic" layout: [key code, normal, shift] */
+ [["Backquote","ـ",""],["Digit1","١","!"],["Digit2","٢","❊"],["Digit3","٣","#"],["Digit4","٤","$"],["Digit5","٥","٪"],["Digit6","٦","^"],["Digit7","٧","&"],["Digit8","٨","*"],["Digit9","٩",")"],["Digit0","٠","("],["Minus","-","ـ"],["Equal","=","+"]],
+ [["KeyQ","ض","َ"],["KeyW","ص","ً"],["KeyE","ث","ِ"],["KeyR","ق","ٍ"],["KeyT","ف","ُ"],["KeyY","غ","ٌ"],["KeyU","ع","ْ"],["KeyI","ه","ّ"],["KeyO","خ","]"],["KeyP","ح","["],["BracketLeft","ج","}"],["BracketRight","ة","{"],["Backslash","\\","|"]],
+ [["KeyA","ش","«"],["KeyS","س","»"],["KeyD","ي","ى"],["KeyF","ب",""],["KeyG","ل",""],["KeyH","ا","آ"],["KeyJ","ت",""],["KeyK","ن",""],["KeyL","م",""],["Semicolon","ك",":"],["Quote","؛","\""]],
+ [["KeyZ","ظ","'"],["KeyX","ط",""],["KeyC","ذ","ئ"],["KeyV","د","ء"],["KeyB","ز","أ"],["KeyN","ر","إ"],["KeyM","و","ؤ"],["Comma","،",">"],["Period",".","<"],["Slash","/","؟"]]
 ];
 const TASH=[["َ","Fatha"],["ً","Fathatan"],["ُ","Damma"],["ٌ","Dammatan"],["ِ","Kasra"],["ٍ","Kasratan"],["ّ","Shadda"],["ْ","Sukun"],["ٰ","Dagger alif"],["ـ","Kashida"],["ﷲ","Allah"],["ﷺ","Salawat"]];
 const MAP={};ROWS.flat().forEach(([c,a,b])=>MAP[c]=[a,b]);
 let shift=false,caps=false;
 const show=t=>/^[\u064B-\u0652\u0670]$/.test(t)?"ـ"+t:t;
 function kbRender(){
-  const up=shift!==caps,keys=r=>r.map(([c,a,b])=>{const t=up?b:a;return `<button class="k" data-t="${esc(t)}" aria-label="${esc(t)}">${esc(show(t))}</button>`}).join("");
+  const up=shift!==caps,keys=r=>r.map(([c,a,b])=>{const t=up?(b||a):a;return `<button class="k" data-t="${esc(t)}" aria-label="${esc(t)}">${esc(show(t))}</button>`}).join("");
   $("kw").innerHTML=
    `<div class="kr tash">${TASH.map(([t,n])=>`<button class="k" data-t="${t}" title="${n}" aria-label="${n}">${show(t)}</button>`).join("")}</div>`+
    `<div class="kr">${keys(ROWS[0])}<button class="k f w2" data-a="bs" aria-label="Backspace">⌫</button></div>`+
@@ -356,8 +356,7 @@ $("map").addEventListener("change",e=>store.set("hf-map",e.target.checked));
 ta.addEventListener("keydown",e=>{
   if(!$("map").checked||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
   const m=MAP[e.code];if(!m)return;
-  if(/^Digit/.test(e.code)&&!e.shiftKey)return;
-  e.preventDefault();ins(e.shiftKey?m[1]:m[0]);
+  e.preventDefault();ins(e.shiftKey?(m[1]||m[0]):m[0]);
 });
 }
 </script>
