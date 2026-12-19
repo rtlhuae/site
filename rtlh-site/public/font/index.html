@@ -58,6 +58,7 @@ input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-rad
 <label>PNG <span class="seg" id="scale" role="group" aria-label="PNG resolution"><button data-v="1">1×</button><button data-v="2">2×</button><button data-v="4">4×</button><button data-v="8">8×</button></span></label>
 <input id="q" type="search" placeholder="Find a font" aria-label="Find a font">
 <button id="kbBtn" class="kbt" aria-pressed="true">⌨ Keyboard</button>
+<button id="addBtn" class="kbt" title="Add a .ttf, .otf or .ttc font from your computer">+ Add font</button><input id="addFile" type="file" accept=".ttf,.otf,.ttc,font/ttf,font/otf,font/collection" multiple hidden>
 <label class="map"><input id="map" type="checkbox"> Laptop keys type Arabic</label>
 </div>
 <div class="chips" id="cats"></div>
@@ -69,6 +70,9 @@ main{padding:18px clamp(12px,3vw,32px) 60px}
 @media(min-width:1000px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
 .card[hidden]{display:none}
+.hd .rm{border:0;background:none;color:var(--soft);width:32px;height:36px;border-radius:8px;font-size:15px}
+.hd .rm:hover{color:var(--acc)}
+body.drop main{outline:3px dashed var(--acc);outline-offset:-8px}
 .hd{display:flex;align-items:center;gap:8px;padding:6px 8px 0 12px;font-size:14px}
 .hd b{font-weight:600}
 .hd small{color:var(--soft);font-size:12px}
@@ -118,7 +122,7 @@ footer{color:var(--soft);font-size:12px;padding:0 clamp(12px,3vw,32px) 30px}
 <script>
 {
 const FONTS=[{"name":"Amiri","cat":"naskh","w":[[400,"Amiri-Regular.ttf"],[700,"Amiri-Bold.ttf"]]},{"name":"Noto Naskh Arabic","cat":"naskh","vf":"NotoNaskhArabic-VF.ttf","min":400.0,"max":700.0},{"name":"Scheherazade New","cat":"naskh","w":[[400,"ScheherazadeNew-Regular.ttf"],[500,"ScheherazadeNew-Medium.ttf"],[600,"ScheherazadeNew-SemiBold.ttf"],[700,"ScheherazadeNew-Bold.ttf"]]},{"name":"Lateef","cat":"naskh","w":[[200,"Lateef-ExtraLight.ttf"],[300,"Lateef-Light.ttf"],[400,"Lateef-Regular.ttf"],[500,"Lateef-Medium.ttf"],[600,"Lateef-SemiBold.ttf"],[700,"Lateef-Bold.ttf"],[800,"Lateef-ExtraBold.ttf"]]},{"name":"Markazi Text","cat":"naskh","vf":"MarkaziText-VF.ttf","min":400.0,"max":700.0},{"name":"Harmattan","cat":"naskh","w":[[400,"Harmattan-Regular.ttf"],[500,"Harmattan-Medium.ttf"],[600,"Harmattan-SemiBold.ttf"],[700,"Harmattan-Bold.ttf"]]},{"name":"Mirza","cat":"naskh","w":[[400,"Mirza-Regular.ttf"],[500,"Mirza-Medium.ttf"],[600,"Mirza-SemiBold.ttf"],[700,"Mirza-Bold.ttf"]]},{"name":"Reem Kufi","cat":"kufi","vf":"ReemKufi-VF.ttf","min":400.0,"max":700.0},{"name":"Noto Kufi Arabic","cat":"kufi","vf":"NotoKufiArabic-VF.ttf","min":100.0,"max":900.0},{"name":"Kufam","cat":"kufi","vf":"Kufam-VF.ttf","min":400.0,"max":900.0},{"name":"Qahiri","cat":"kufi","w":[[400,"Qahiri-Regular.ttf"]]},{"name":"Aref Ruqaa","cat":"ruqaa","w":[[400,"ArefRuqaa-Regular.ttf"],[700,"ArefRuqaa-Bold.ttf"]]},{"name":"Noto Nastaliq Urdu","cat":"nastaliq","vf":"NotoNastaliqUrdu-VF.ttf","min":400.0,"max":700.0},{"name":"Gulzar","cat":"nastaliq","w":[[400,"Gulzar-Regular.ttf"]]},{"name":"Alkalami","cat":"hand","w":[[400,"Alkalami-Regular.ttf"]]},{"name":"Vibes","cat":"hand","w":[[400,"Vibes-Regular.ttf"]]},{"name":"Marhey","cat":"hand","vf":"Marhey-VF.ttf","min":300.0,"max":700.0},{"name":"Playpen Sans Arabic","cat":"hand","vf":"PlaypenSansArabic-VF.ttf","min":100.0,"max":800.0},{"name":"Blaka","cat":"display","w":[[400,"Blaka-Regular.ttf"]]},{"name":"Rakkas","cat":"display","w":[[400,"Rakkas-Regular.ttf"]]},{"name":"Lalezar","cat":"display","w":[[400,"Lalezar-Regular.ttf"]]},{"name":"Jomhuria","cat":"display","w":[[400,"Jomhuria-Regular.ttf"]]},{"name":"Katibeh","cat":"display","w":[[400,"Katibeh-Regular.ttf"]]},{"name":"Badeen Display","cat":"display","w":[[400,"BadeenDisplay-Regular.ttf"]]},{"name":"Handjet","cat":"display","vf":"Handjet-VF.ttf","min":100.0,"max":900.0},{"name":"Lemonada","cat":"display","vf":"Lemonada-VF.ttf","min":300.0,"max":700.0},{"name":"Cairo","cat":"modern","vf":"Cairo-VF.ttf","min":200.0,"max":1000.0},{"name":"Tajawal","cat":"modern","w":[[200,"Tajawal-ExtraLight.ttf"],[300,"Tajawal-Light.ttf"],[400,"Tajawal-Regular.ttf"],[500,"Tajawal-Medium.ttf"],[700,"Tajawal-Bold.ttf"],[800,"Tajawal-ExtraBold.ttf"],[900,"Tajawal-Black.ttf"]]},{"name":"Almarai","cat":"modern","w":[[300,"Almarai-Light.ttf"],[400,"Almarai-Regular.ttf"],[700,"Almarai-Bold.ttf"],[800,"Almarai-ExtraBold.ttf"]]},{"name":"IBM Plex Sans Arabic","cat":"modern","w":[[100,"IBMPlexSansArabic-Thin.ttf"],[200,"IBMPlexSansArabic-ExtraLight.ttf"],[300,"IBMPlexSansArabic-Light.ttf"],[400,"IBMPlexSansArabic-Regular.ttf"],[500,"IBMPlexSansArabic-Medium.ttf"],[600,"IBMPlexSansArabic-SemiBold.ttf"],[700,"IBMPlexSansArabic-Bold.ttf"]]},{"name":"Readex Pro","cat":"modern","vf":"ReadexPro-VF.ttf","min":160.0,"max":700.0},{"name":"El Messiri","cat":"modern","vf":"ElMessiri-VF.ttf","min":400.0,"max":700.0},{"name":"Changa","cat":"modern","vf":"Changa-VF.ttf","min":200.0,"max":800.0},{"name":"Mada","cat":"modern","vf":"Mada-VF.ttf","min":200.0,"max":900.0},{"name":"Baloo Bhaijaan 2","cat":"modern","vf":"BalooBhaijaan2-VF.ttf","min":400.0,"max":800.0},{"name":"Rubik","cat":"modern","vf":"Rubik-VF.ttf","min":300.0,"max":900.0},{"name":"Noto Sans Arabic","cat":"modern","vf":"NotoSansArabic-VF.ttf","min":100.0,"max":900.0},{"name":"Alexandria","cat":"modern","vf":"Alexandria-VF.ttf","min":100.0,"max":900.0},{"name":"Zain","cat":"modern","w":[[200,"Zain-ExtraLight.ttf"],[300,"Zain-Light.ttf"],[400,"Zain-Regular.ttf"],[700,"Zain-Bold.ttf"],[800,"Zain-ExtraBold.ttf"],[900,"Zain-Black.ttf"]]},{"name":"Vazirmatn","cat":"modern","vf":"Vazirmatn-VF.ttf","min":100.0,"max":900.0},{"name":"Beiruti","cat":"modern","vf":"Beiruti-VF.ttf","min":200.0,"max":900.0}];
-const CATS=[["all","All",""],["fav","Favourites",""],["naskh","Naskh","نسخ"],["kufi","Kufi","كوفي"],["ruqaa","Ruqaa","رقعة"],["nastaliq","Nastaliq","نستعليق"],["hand","Handwriting","يدوي"],["display","Display","زخرفي"],["modern","Modern","حديث"]];
+const CATS=[["all","All",""],["fav","Favourites",""],["naskh","Naskh","نسخ"],["kufi","Kufi","كوفي"],["ruqaa","Ruqaa","رقعة"],["nastaliq","Nastaliq","نستعليق"],["thuluth","Thuluth","ثلث"],["diwani","Diwani","ديواني"],["mine","My fonts",""],["hand","Handwriting","يدوي"],["display","Display","زخرفي"],["modern","Modern","حديث"]];
 const CATNAME=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
 const WN={100:"Thin",200:"ExtraLight",300:"Light",400:"Regular",500:"Medium",600:"SemiBold",700:"Bold",800:"ExtraBold",900:"Black"};
 const SW=["#111214","#ffffff","#8f6155","#c9a227","#1f5f99","#b3261e"];
@@ -131,8 +135,8 @@ const saveState=()=>store.set("hf-state",{size:S.size,weight:S.weight,lh:S.lh,al
 let hb=null,dl=null;
 /* ---------- offline cache (IndexedDB) ---------- */
 const CV="v1:";
-const dbp=new Promise(res=>{try{const r=indexedDB.open("hf-cache",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
-async function idb(mode,fn){const db=await dbp;if(!db)return null;return new Promise(res=>{try{const tx=db.transaction("f",mode),q=fn(tx.objectStore("f"));q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})}
+const dbp=new Promise(res=>{try{const r=indexedDB.open("hf-cache",2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("f"))d.createObjectStore("f");if(!d.objectStoreNames.contains("u"))d.createObjectStore("u")};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+async function idb(mode,fn,st="f"){const db=await dbp;if(!db)return null;return new Promise(res=>{try{const tx=db.transaction(st,mode),q=fn(tx.objectStore(st));q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})}
 const inflight={};
 function cached(url){
   return inflight[url]||(inflight[url]=(async()=>{
@@ -148,7 +152,7 @@ if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=d}).catch(()=>{
 /* ---------- fonts ---------- */
 const files={};
 function loadFile(file){
-  if(!files[file])files[file]=Promise.all([hbReady,cached("fonts/"+file)]).then(([,buf])=>{
+  if(!files[file])files[file]=Promise.all([hbReady,file.startsWith("user:")?Promise.resolve(userBufs[file]):cached("fonts/"+file)]).then(([,buf])=>{
     const blob=hb.createBlob(buf),face=hb.createFace(blob,0),font=hb.createFont(face);
     return {font,upem:face.upem,paths:new Map(),vw:null};
   });
@@ -196,13 +200,38 @@ function pngOf(G,c,k){
 /* ---------- cards ---------- */
 const grid=$("grid"),cards=new Map(),visible=new Set();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-FONTS.forEach((f,i)=>{
-  const el=document.createElement("article");el.className="card";el.dataset.i=i;
-  el.innerHTML=`<div class="hd"><b>${esc(f.name)}</b><small>${CATNAME[f.cat]} · <span class="wt"></span></small><button class="star" aria-label="Favourite ${esc(f.name)}" aria-pressed="${favs.has(f.name)}">★</button></div><div class="pv"><em>Loading…</em></div><div class="ac"><button data-a="csvg">Copy SVG</button><button data-a="cpng">Copy PNG</button><button class="dl" data-a="dsvg">SVG ↓</button><button class="dl" data-a="dpng">PNG ↓</button></div>`;
-  grid.append(el);cards.set(el,{f,G:null,dirty:true});
-});
+const userBufs={};
+function addCard(f,first){
+  const el=document.createElement("article");el.className="card";
+  el.innerHTML=`<div class="hd"><b>${esc(f.name)}</b><small>${CATNAME[f.cat]} · <span class="wt"></span></small>${f.user?`<button class="rm" data-a="rm" aria-label="Remove ${esc(f.name)}" title="Remove this font">✕</button>`:""}<button class="star" aria-label="Favourite ${esc(f.name)}" aria-pressed="${favs.has(f.name)}">★</button></div><div class="pv"><em>Loading…</em></div><div class="ac"><button data-a="csvg">Copy SVG</button><button data-a="cpng">Copy PNG</button><button class="dl" data-a="dsvg">SVG ↓</button><button class="dl" data-a="dpng">PNG ↓</button></div>`;
+  first?grid.prepend(el):grid.append(el);cards.set(el,{f,G:null,dirty:true});io.observe(el);return el;
+}
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){visible.add(e.target);draw(e.target)}else visible.delete(e.target)}},{rootMargin:"300px"});
-cards.forEach((c,el)=>io.observe(el));
+FONTS.forEach(f=>addCard(f));
+
+/* ---------- your own fonts (stay in this browser only) ---------- */
+const guessCat=n=>/thuluth|thulth|thuluth|ثلث/i.test(n)?"thuluth":/diwan|ديوان/i.test(n)?"diwani":/kufi|كوفي/i.test(n)?"kufi":/naskh|نسخ/i.test(n)?"naskh":/ruq|رقع/i.test(n)?"ruqaa":/nast|نستعليق/i.test(n)?"nastaliq":"mine";
+function userFont(rec){const key="user:"+rec.id;userBufs[key]=rec.buf;return {name:rec.name,cat:rec.cat,user:true,id:rec.id,w:[[400,key]]}}
+idb("readonly",st=>st.getAll(),"u").then(list=>{(list||[]).sort((a,b)=>a.t-b.t).forEach(r=>{const el=addCard(userFont(r),true)});filter()});
+async function addFiles(fl){
+  let n=0;
+  for(const file of fl){
+    if(!/\.(ttf|otf|ttc)$/i.test(file.name)){toast(file.name+": use a .ttf, .otf or .ttc file.");continue}
+    const buf=await file.arrayBuffer();
+    try{await hbReady;const b=hb.createBlob(buf.slice(0)),fc=hb.createFace(b,0);if(!fc.upem)throw 0}catch(e){toast("Couldn’t read "+file.name);continue}
+    const name=file.name.replace(/\.(ttf|otf|ttc)$/i,"").replace(/[-_]+/g," ").replace(/([a-z])([A-Z])/g,"$1 $2").trim();
+    const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,cat:guessCat(file.name),buf,t:Date.now()};
+    await idb("readwrite",st=>st.put(rec,rec.id),"u");
+    addCard(userFont(rec),true);n++;
+    if(S.cat!=="all"&&S.cat!==rec.cat){S.cat=rec.cat;$("cats").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.cat));saveState()}
+  }
+  if(n){filter();scrollTo({top:$("grid").offsetTop-90,behavior:"smooth"});toast(n===1?"Font added — it stays saved in this browser.":n+" fonts added.")}
+}
+$("addBtn").addEventListener("click",()=>$("addFile").click());
+$("addFile").addEventListener("change",e=>{addFiles([...e.target.files]);e.target.value=""});
+addEventListener("dragover",e=>{if([...e.dataTransfer.types].includes("Files")){e.preventDefault();document.body.classList.add("drop")}});
+addEventListener("dragleave",e=>{if(!e.relatedTarget)document.body.classList.remove("drop")});
+addEventListener("drop",e=>{document.body.classList.remove("drop");if(e.dataTransfer.files.length){e.preventDefault();addFiles([...e.dataTransfer.files])}});
 
 async function draw(el){
   const c=cards.get(el);if(!c.dirty)return;
@@ -220,9 +249,9 @@ let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(redraw,70)};
 
 function filter(){
   const q=S.q.trim().toLowerCase();let n=0;
-  cards.forEach((c,el)=>{const ok=(S.cat==="all"||(S.cat==="fav"?favs.has(c.f.name):c.f.cat===S.cat))&&(!q||c.f.name.toLowerCase().includes(q));el.hidden=!ok;if(ok)n++});
-  $("empty").hidden=n>0;$("empty").textContent=S.cat==="fav"&&!q?"No favourites yet — tap ★ on a font to keep it here.":"No fonts match.";
-  $("count").textContent=n+" of "+FONTS.length+" fonts";
+  cards.forEach((c,el)=>{const ok=(S.cat==="all"||(S.cat==="fav"?favs.has(c.f.name):S.cat==="mine"?!!c.f.user:c.f.cat===S.cat))&&(!q||c.f.name.toLowerCase().includes(q));el.hidden=!ok;if(ok)n++});
+  $("empty").hidden=n>0;$("empty").textContent=q?"No fonts match.":S.cat==="fav"?"No favourites yet — tap ★ on a font to keep it here.":S.cat==="thuluth"?"No Thuluth font yet. There’s no free one, so add your own Thuluth file (such as DecoType Thuluth) with “+ Add font”, or drag it onto the page.":S.cat==="diwani"?"No Diwani font yet. Add your own Diwani file with “+ Add font”, or drag it onto the page.":S.cat==="mine"?"Fonts you add with “+ Add font” show here. They’re saved in this browser only, never uploaded.":"No fonts match.";
+  $("count").textContent=n+" of "+cards.size+" fonts";
 }
 
 /* ---------- actions ---------- */
@@ -235,6 +264,7 @@ async function save(name,data){
 }
 grid.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;const el=b.closest(".card"),c=cards.get(el);
+  if(b.dataset.a==="rm"){await idb("readwrite",st=>st.delete(c.f.id),"u");io.unobserve(el);visible.delete(el);cards.delete(el);el.remove();filter();toast("Removed "+c.f.name);return}
   if(b.classList.contains("star")){favs.has(c.f.name)?favs.delete(c.f.name):favs.add(c.f.name);b.setAttribute("aria-pressed",favs.has(c.f.name));store.set("hf-favs",[...favs]);if(S.cat==="fav")filter();return}
   if(c.dirty)await draw(el);
   if(!c.G){toast("Type some text first.");return}
