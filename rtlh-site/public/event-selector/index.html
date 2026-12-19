@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" />
 <!--
-  RTLH EVENT SELECTOR — rtlh.art/event-selector
+  RTLH EVENT SELECTOR — rtlh.art/event-selector  (also rtlh.art/sikkah — see IS_SIKKAH below)
   Private link (not in the menu, not on Google). A client says how many guests,
   picks products + colours + quantities, then sends the list on WhatsApp, as a PDF,
   or as a link that opens this exact list.
@@ -206,13 +206,18 @@ textarea.in{height:90px;padding:12px 14px;resize:vertical}
 
 <script>
 /* ---- Settings ---- */
-const WHATSAPP = "971588822520";              // RTLH WhatsApp (no + or spaces)
+// Two versions share this one file (the build copies it to /sikkah):
+//   rtlh.art/event-selector → RTLH's WhatsApp     rtlh.art/sikkah → the Sikkah app admin's WhatsApp
+const IS_SIKKAH = location.pathname.startsWith("/sikkah");
+const WHATSAPP = IS_SIKKAH ? "971509143114" : "971588822520";   // no + or spaces
+const WA_LABEL = IS_SIKKAH ? "Send on WhatsApp" : "Send to RTLH on WhatsApp";
 const EVENT_EXTRAS = ["the-gua-sha"];          // hidden on the website, but offered for events
+const EXCLUDE = ["magsafe-with-stand"];        // never offered here (both versions)
 const QUICK_GUESTS = [25, 50, 100, 150, 200];
 // RTLH Admin Google Sheet (same link the website's stock sync uses). "?stock=1" = stock only.
 const STOCK_URL = "https://script.google.com/macros/s/AKfycby8IqyOK3DpAMI5SjI8_qmT_sDPOotzT-1l-0czE7XcNMd4edW9DHdrST-id8624tqFcw/exec?stock=1";
 const LOW = 5;                                  // "Only N left" at or below this
-const KEY = "rtlh_event_selection_v1";
+const KEY = IS_SIKKAH ? "rtlh_sikkah_selection_v1" : "rtlh_event_selection_v1";
 const ORDER = ["start", "pick", "review"];
 
 /* ---- State ---- */
@@ -271,7 +276,7 @@ async function load(){
   if (!cat) { $("app").innerHTML = '<div class="load">Couldn\'t load the products. Please check your connection and refresh.</div>'; return; }
   IMG = cat.img ? cat.img.replace(/^https?:\/\/[^/]+/, "") : IMG;
   PRODUCTS = cat.products
-    .filter((p) => !p.hidden || EVENT_EXTRAS.includes(p.slug))
+    .filter((p) => (!p.hidden || EVENT_EXTRAS.includes(p.slug)) && !EXCLUDE.includes(p.slug))
     .map((p) => ({ ...p, colors: p.colors.length ? p.colors : [{ id: "standard", name: "Standard", hex: "", image: p.mainImage }] }));
   const ok = new Set(PRODUCTS.flatMap((p) => p.colors.map((c) => key(p.slug, c.id))));
   Object.keys(S.items).forEach((k) => { if (!ok.has(k) || !(S.items[k] > 0)) delete S.items[k]; });
@@ -453,7 +458,7 @@ function reviewHTML(st, editable){
       <div class="field"><label class="lab" for="ev2">Event name <span class="opt">(optional)</span></label><input class="in" id="ev2" value="${esc(S.event)}" oninput="S.event=this.value;save()"></div>
       <div class="field"><label class="lab" for="nt">Notes <span class="opt">(optional)</span></label><textarea class="in" id="nt" placeholder="Venue, timing, engraving ideas…" oninput="S.notes=this.value;save()">${esc(S.notes)}</textarea></div>
       <div class="acts">
-        <button class="btn wa" onclick="sendWA()" ${t ? "" : "disabled"}>${WA_ICON} Send to RTLH on WhatsApp</button>
+        <button class="btn wa" onclick="sendWA()" ${t ? "" : "disabled"}>${WA_ICON} ${WA_LABEL}</button>
         <button class="btn light" onclick="pdf(S)" ${t ? "" : "disabled"}>${PDF_ICON} Download PDF</button>
         <button class="btn light" onclick="shareLink()" ${t ? "" : "disabled"}>${LINK_ICON} Share link</button>
       </div>

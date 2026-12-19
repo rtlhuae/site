@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "images": "node scripts/optimize-images.mjs",
-    "build": "node scripts/optimize-images.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "node scripts/optimize-images.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs && cp -r dist/event-selector dist/sikkah",
     "preview": "vite preview --host 0.0.0.0",
     "predev": "node scripts/optimize-images.mjs"
   },
