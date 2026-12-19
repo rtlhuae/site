@@ -20,14 +20,14 @@ button{cursor:pointer}
 </head>
 <body>
 <style>
-@media(max-width:700px){header{position:static!important}}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px clamp(12px,3vw,32px) 12px}
+header{background:var(--bg);border-bottom:1px solid var(--line);padding:10px clamp(12px,3vw,32px) 10px}
+.stick{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin:-6px 0 0}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
 h1{font-size:15px;font-weight:600;margin:0;letter-spacing:.01em}
 h1 b{color:var(--acc)}
 .top span{color:var(--soft);font-size:13px}
-#text{width:100%;min-height:76px;max-height:200px;resize:vertical;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;font:500 30px/1.5 'Noto Naskh Arabic',serif;direction:rtl}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px}
+#text{display:block;width:100%;height:60px;min-height:52px;max-height:200px;resize:vertical;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 16px;font:500 28px/1.6 'Noto Naskh Arabic',serif;direction:rtl}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px}
 .ctrl label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
 .ctrl output{color:var(--ink);font-variant-numeric:tabular-nums;min-width:3.2ch}
 input[type=range]{accent-color:var(--acc);width:120px}
@@ -38,14 +38,15 @@ input[type=range]{accent-color:var(--acc);width:120px}
 input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--card)}
 .sw{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
 #q{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;min-height:34px;width:170px;font-size:16px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;min-height:34px;font-size:13px}
 .chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:600}
 .chips i{font-style:normal;font-family:'Noto Naskh Arabic',serif;opacity:.75;margin-inline-start:4px}
 </style>
+<div class="top" style="padding:10px clamp(12px,3vw,32px) 0;margin:0"><h1>Arabic font studio <b>·</b> RTLH</h1><span id="count"></span></div>
+<div class="stick" style="padding:6px clamp(12px,3vw,32px);margin:0;border-bottom:1px solid var(--line)"><textarea id="text" dir="rtl" spellcheck="false" aria-label="Arabic text">رتله</textarea></div>
 <header>
-<div class="top"><h1>Arabic font studio <b>·</b> RTLH</h1><span id="count"></span></div>
-<textarea id="text" dir="rtl" spellcheck="false" aria-label="Arabic text">رتله</textarea>
+
 <div class="ctrl">
 <label>Size <input id="size" type="range" min="24" max="200" value="72"><output id="sizeO">72</output></label>
 <label>Weight <input id="weight" type="range" min="100" max="900" step="100" value="400"><output id="weightO">400</output></label>
@@ -87,15 +88,17 @@ main{padding:18px clamp(12px,3vw,32px) 60px}
 .map input{accent-color:var(--acc);width:18px;height:18px}
 #kb{position:fixed;left:0;right:0;bottom:0;z-index:8;background:light-dark(#d5d7db,#232428);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #kb[hidden]{display:none}
-.kw{max-width:980px;margin:0 auto;display:grid;gap:5px}
+.kw{max-width:900px;margin:0 auto;display:grid;gap:5px}
 .kr{display:flex;gap:5px;direction:rtl}
-.k{flex:1 1 0;min-width:0;height:44px;border:0;border-radius:7px;background:light-dark(#fbfbfc,#3a3c41);color:var(--ink);font:500 21px/1 'Noto Naskh Arabic',serif;box-shadow:0 1px 0 light-dark(#a9acb2,#111)}
+.k{flex:1 1 0;min-width:0;height:40px;border:0;border-radius:7px;background:light-dark(#fbfbfc,#3a3c41);color:var(--ink);font:500 21px/1 'Noto Naskh Arabic',serif;box-shadow:0 1px 0 light-dark(#a9acb2,#111)}
 .k:active{background:var(--acc);color:var(--accInk)}
 .k.f{font:600 13px/1 Geist,system-ui,sans-serif;background:light-dark(#b9bcc2,#2c2e32)}
 .k.on{background:var(--acc);color:var(--accInk)}
 .k.w2{flex-grow:1.6}.k.sp{flex-grow:5}
-.tash .k{height:36px;font-size:22px;background:light-dark(#ecedf0,#2f3135)}
-body.kbo main{padding-bottom:300px}
+.tash .k{height:32px;font-size:22px;background:light-dark(#ecedf0,#2f3135)}
+body.kbo main{padding-bottom:var(--kbh,260px)}
+@media(max-height:900px){.k{height:34px;font-size:19px}.tash .k{height:28px}.kw,.kr{gap:4px}#kb{padding-top:6px;padding-bottom:6px}}
+@media(max-height:700px){.k{height:30px;font-size:17px}.tash{display:none!important}}
 @media(max-width:600px){.k{height:40px;font-size:18px}.kw{gap:4px}.kr{gap:3px}}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;transition:.2s;pointer-events:none;max-width:min(92vw,520px);text-align:center;z-index:9}
 #toast.on{opacity:1;transform:translateX(-50%)}
@@ -312,6 +315,7 @@ $("kw").addEventListener("pointerdown",e=>{
   if(a==="hide")setKb(false);
   if(a==="copy")navigator.clipboard.writeText(ta.value).then(()=>toast("Text copied."),()=>toast("Copy was blocked by the browser."));
 });
+new ResizeObserver(()=>document.body.style.setProperty("--kbh",($("kb").offsetHeight+24)+"px")).observe($("kb"));
 function setKb(on){$("kb").hidden=!on;$("kbBtn").setAttribute("aria-pressed",on);document.body.classList.toggle("kbo",on);store.set("hf-kb",on)}
 $("kbBtn").addEventListener("click",()=>setKb($("kb").hidden));
 setKb(store.get("hf-kb",true));kbRender();
